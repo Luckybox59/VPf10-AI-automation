@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчёт по диалогу с клиентом</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+        
+        .header {
+            border-bottom: 3px solid #4a90e2;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #4a90e2;
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        
+        .header .date {
+            color: #666;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        
+        .section {
+            margin-bottom: 25px;
+            page-break-inside: avoid;
+        }
+        
+        .section-title {
+            color: #4a90e2;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .section-content {
+            font-size: 14px;
+            color: #444;
+            padding: 10px 0;
+            line-height: 1.8;
+        }
+        
+        .info-grid {
+            display: table;
+            width: 100%;
+            margin: 15px 0;
+        }
+        
+        .info-row {
+            display: table-row;
+        }
+        
+        .info-label {
+            display: table-cell;
+            font-weight: 600;
+            color: #555;
+            padding: 8px 15px 8px 0;
+            width: 30%;
+            vertical-align: top;
+        }
+        
+        .info-value {
+            display: table-cell;
+            padding: 8px 0;
+            color: #333;
+        }
+        
+        .mood-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 13px;
+            font-weight: 500;
+            background-color: #e3f2fd;
+            color: #1976d2;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+            font-size: 12px;
+            color: #888;
+            text-align: center;
+        }
+        
+        .next-steps {
+            background-color: #f5f5f5;
+            padding: 15px;
+            border-left: 4px solid #4a90e2;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        
+        .next-steps ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .next-steps li {
+            margin: 5px 0;
+        }
+        
+        .key-points {
+            background-color: #fff9e6;
+            padding: 15px;
+            border-left: 4px solid #ff9800;
+            border-radius: 4px;
+            margin-top: 10px;
+        }
+        
+        .key-points ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .key-points li {
+            margin: 8px 0;
+            line-height: 1.6;
+        }
+        
+        .key-points-content {
+            white-space: pre-line;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Отчёт по диалогу с клиентом</h1>
+        <div class="date">Дата создания: {{ date }}</div>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">Информация о клиенте</div>
+        <div class="section-content">
+            <div class="info-grid">
+                <div class="info-row">
+                    <div class="info-label">Имя клиента:</div>
+                    <div class="info-value">{{ client_name }}</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Тема разговора:</div>
+                    <div class="info-value">{{ topic }}</div>
+                </div>
+                <div class="info-row">
+                    <div class="info-label">Эмоциональное состояние:</div>
+                    <div class="info-value">
+                        <span class="mood-badge">{{ mood }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">Основной запрос</div>
+        <div class="section-content">
+            {{ main_request }}
+        </div>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">Ключевые моменты</div>
+        <div class="section-content">
+            <div class="key-points">
+                <div class="key-points-content">{{ key_points }}</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="section">
+        <div class="section-title">Рекомендуемые следующие шаги</div>
+        <div class="section-content">
+            <div class="next-steps">
+                {{ next_steps }}
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Сгенерировано автоматически системой AI Client Report Generator</p>
+    </div>
+</body>
+</html>
